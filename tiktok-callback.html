@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Conectando o TikTok · hub-dark-channel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><div class="logo" aria-hidden="true"></div><div><b>GMACBR</b><span>hub-dark-channel</span></div></header>
+  <h1>Conectando o TikTok…</h1>
+  <p id="msg">Repassando a autorização para o HUB neste computador.</p>
+  <div class="card" id="fallback" hidden>
+    <p>Não deu para abrir o HUB automaticamente. Confira se ele está aberto neste computador e tente de novo pelo painel
+      (<b>Agendador → TikTok → Conectar</b>).</p>
+  </div>
+</main>
+<script>
+  // Esta pagina so repassa o codigo do login para o HUB local (127.0.0.1); nada e enviado para outro lugar.
+  (function () {
+    var q = location.search;
+    if (!/[?&](code|error)=/.test(q)) {
+      document.getElementById("msg").textContent = "Esta página é usada só durante a conexão do TikTok com o HUB.";
+      return;
+    }
+    location.replace("http://127.0.0.1:8000/api/tiktok/callback" + q);
+    setTimeout(function () { document.getElementById("fallback").hidden = false; }, 4000);
+  })();
+</script>
+</body>
+</html>
